@@ -1,3 +1,4 @@
+import { Avatar } from "./Avatar"
 import { Comment } from "./Comment"
 
 import { format, formatDistanceToNow } from "date-fns"
@@ -20,11 +21,7 @@ export function Post() {
     <article className={styles.post}>
       <header>
         <div className={styles.author}>
-          <img
-            className={styles.avatar}
-            src="https://github.com/thaiur.png"
-            alt="Foto de perfil"
-          />
+          <Avatar src="https://github.com/thaiur.png" hasBorder />
           <div className={styles.authorInfo}>
             <strong>Thaiur</strong>
             <span>Web Developer</span>
