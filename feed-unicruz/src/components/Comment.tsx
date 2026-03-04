@@ -3,7 +3,11 @@ import { ThumbsUp, Trash } from '@phosphor-icons/react'
 
 import styles from './Comment.module.css'
 
-export function Comment() {
+interface CommentProps {
+  content: string
+}
+
+export function Comment({ content }: CommentProps) {
   return (
     <div className={styles.comment}>
       <Avatar src="https://github.com/cthaiur.png" hasBorder={false} />
@@ -23,7 +27,7 @@ export function Comment() {
             </button>
           </header>
 
-          <p>Muito bom! Parabéns pelo projeto! 👏</p>
+          <p>{content}</p>
         </div>
 
         <footer>
