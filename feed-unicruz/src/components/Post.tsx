@@ -1,6 +1,18 @@
+import { format, formatDistanceToNow } from "date-fns"
+import { ptBR } from "date-fns/locale"
 import styles from './Post.module.css'
 
 export function Post() {
+
+  const publishedDate = new Date('2026-03-01 20:00:00')
+  const publishedDateFormatted = format(publishedDate, "d 'de' LLLL 'às' HH:mm", {
+    locale: ptBR,
+  })
+  const publishedDateRelativeToNow = formatDistanceToNow(publishedDate, {
+    locale: ptBR,
+    addSuffix: true,
+  })
+
   return (
     <article className={styles.post}>
       <header>
@@ -16,8 +28,8 @@ export function Post() {
           </div>
         </div>
 
-        <time title="10 de Março de 2026" dateTime="2026-03-10 20:00:00">
-          Publicado há 1h
+        <time title={publishedDateFormatted} dateTime={publishedDate.toISOString()}>
+          Publicado {publishedDateRelativeToNow}
         </time>
       </header>
 
@@ -34,6 +46,18 @@ export function Post() {
           <a href="#">#rocketseat</a>{' '}
         </p>
       </div>
+
+      <form className={styles.commentForm}>
+        <strong>Deixe seu feedback</strong>
+
+        <textarea
+          placeholder="Deixe um comentário"
+        />
+
+        <footer>
+          <button type="submit">Publicar</button>
+        </footer>
+      </form>
     </article>
   )
 }
